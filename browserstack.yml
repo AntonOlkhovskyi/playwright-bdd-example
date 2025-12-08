@@ -1,0 +1,58 @@
+# BrowserStack Test Observability Configuration
+# Documentation: https://www.browserstack.com/docs/test-reporting-and-analytics/getting-started/javascript/playwright/integrate-your-tests
+
+# Your BrowserStack credentials
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+
+# Static build and project names (must be consistent across runs)
+buildName: "debug"
+projectName: "Jet-E2E-Playwright"
+
+# Custom build tags for filtering and organization
+CUSTOM_TAG_1: "${REGION}"
+CUSTOM_TAG_2: "${ENVIRONMENT}"
+CUSTOM_TAG_3: "${SUITE}"
+CUSTOM_TAG_4: "${LOCALIZATION}"
+
+# Enable Test Observability
+testObservability: true
+
+# Set to true if running tests on BrowserStack Automate
+# Set to false if running tests locally or on your own infrastructure
+browserstackAutomation: false
+
+# Framework configuration
+framework: playwright
+language: node
+
+# Optional: Enable trace viewer
+# Trace files contain screenshots, network logs, and DOM snapshots
+# Setting to 'retain-on-failure' reduces upload size and prevents serialization issues
+trace: retain-on-failure
+
+# Optional: Configure test execution settings
+retries: 0
+timeout: 120000
+
+# Optional: Configure parallel execution
+workers: 1
+
+# Optional: Configure screenshots
+screenshot: on
+
+# Optional: Configure video recording
+video: on
+
+# Observability artifact settings
+# Upload artifacts to BrowserStack for debugging
+uploadArtifacts: true
+uploadScreenshots: true
+uploadVideos: true
+uploadNetworkLogs: true
+uploadTraces: true
+
+# Maximum artifact upload settings
+maxScreenshots: 50
+maxVideos: 5
+maxNetworkLogs: 10
